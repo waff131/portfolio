@@ -1,0 +1,265 @@
+@import "tailwindcss";
+
+@theme {
+    /* DEFAULTS */
+    --font-default: "Fredoka", sans-serif;
+    --background-image-default: url("./assets/background.jpg");
+    --ease-default: cubic-bezier(0.075, 0.82, 0.165, 1);
+    --shadow-default: 0 4px 10px hsl(0 0% 0% / 25%);
+
+    /* LINKS */
+    --color-ariaCurrent-bg: hsl(0 0% 100% / 80%);
+    --color-ariaCurrent-text: black;
+    --color-ariaCurrent-bgHover: hsl(0 0% 1% / 10%);
+    --color-ariaCurrent-textHover: hsl(0 0% 80%);
+
+    --color-ariaCurrentFalse-bgHover: hsl(0 0% 1% / 10%);
+    --color-ariaCurrentFalse-text: white;
+    --color-ariaCurrentFalse-textHover: hsl(0 0% 80%);
+
+    /* CARD */
+    --color-card: hsl(0 0% 100% / 80%);
+}
+
+.app {
+    @apply h-screen
+        w-screen
+        bg-black
+        font-default font-medium;
+
+    .screen {
+        @apply isolate
+            absolute
+            h-full
+            w-full
+            flex justify-center items-center
+            before:content-['']
+            before:fixed
+            before:-z-1
+            before:inset-0
+            before:bg-[url('https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fi.pinimg.com%2Foriginals%2F04%2Ffd%2F6b%2F04fd6bffded88d76c6e3e0dadeb9e070.jpg&f=1&nofb=1&ipt=91688d9ebf9038f4a4ac567f1487cf2ef938acab3962c27514dde1defd16c3b4&ipo=images')]
+            before:bg-center
+            before:bg-cover
+            before:bg-no-repeat
+            before:blur-[5px]
+            before:scale-110;
+
+        .nav {
+            @apply absolute
+                top-0 left-0
+                flex items-center
+                gap-12
+                p-4 pl-8
+                text-[1rem];
+
+            .nav-link {
+                @apply cursor-pointer
+                    rounded-4xl
+                    text-ariaCurrentFalse-text
+                    transition-[color,background-color,padding,box-shadow]
+                    ease-default;
+
+                &:hover {
+                    @apply px-4 py-[0.3rem]
+                        bg-ariaCurrentFalse-bgHover
+                        text-ariaCurrentFalse-textHover;
+                }
+
+                &[aria-current="true"] {
+                    @apply px-4 py-[0.3rem]
+                        bg-ariaCurrent-bg
+                        text-ariaCurrent-text
+                        shadow-default;
+
+                    &:hover {
+                        @apply bg-ariaCurrent-bgHover
+                            text-ariaCurrent-textHover;
+                    }
+                }
+            }
+        }
+
+        .card {
+            @apply p-4
+                rounded-2xl
+                bg-card
+                shadow-default
+                transition-[opacity,translate]
+                duration-500
+                ease-default
+                starting:opacity-0
+                starting:translate-y-4;
+
+            .home-view {
+                @apply flex
+                    items-center
+                    gap-8;
+
+                .profile {
+                    @apply flex items-center
+                        gap-6
+                        p-4;
+
+                    .profile-avatar {
+                        @apply h-32
+                            rounded-full;
+                    }
+
+                    .profile-details {
+                        @apply flex flex-col items-start;
+
+                        .profile-name {
+                            @apply text-[2.25rem];
+                        }
+
+                        .profile-role {
+                            @apply text-[1rem]
+                                text-[hsl(0_0%_25%)];
+                        }
+                    }
+                }
+
+                .intro {
+                    @apply flex flex-col items-center
+                        gap-6
+                        p-4
+                        text-center;
+
+                    .intro-title {
+                        @apply text-[2.25rem]
+                            leading-normal;
+                    }
+
+                    .intro-button {
+                        @apply px-10 py-2
+                            cursor-pointer
+                            rounded-full
+                            bg-black
+                            text-[1rem] text-white
+                            transition-colors
+                            duration-600
+                            ease-default;
+
+                        &:hover {
+                            @apply bg-transparent
+                                text-black;
+                        }
+                    }
+                }
+            }
+
+            .contact-view {
+                @apply px-6 pt-4
+                    text-[0.9rem];
+
+                .contact-content {
+                    @apply flex gap-16;
+                }
+
+                .contact-intro {
+                    @apply text-center;
+                }
+
+                .contact-title {
+                    @apply text-[2.25rem];
+                }
+
+                .contact-form {
+                    @apply flex flex-col gap-2;
+                }
+
+                .form-fields {
+                    @apply flex gap-2;
+                }
+
+                .form-input,
+                .form-message {
+                    @apply border-2 border-black
+                        bg-transparent
+                        text-[1rem]
+                        cursor-not-allowed
+                        placeholder:text-black;
+                }
+
+                .form-input {
+                    @apply h-8
+                        px-4
+                        rounded-full;
+                }
+
+                .form-message {
+                    @apply flex-1
+                        p-4
+                        rounded-2xl;
+                }
+
+                .divider {
+                    @apply h-[0.15rem]
+                        mt-3
+                        border-0
+                        rounded-full
+                        bg-black;
+                }
+
+                .social-links {
+                    @apply flex justify-center items-center
+                        gap-2
+                        py-2;
+                }
+
+                .social-icon {
+                    @apply h-6
+                        text-black
+                        cursor-not-allowed
+                        transition-colors
+                        duration-600
+                        ease-default;
+
+                    &:hover {
+                        @apply text-[grey];
+                    }
+
+                    &.is-active {
+                        @apply cursor-pointer;
+                    }
+                }
+            }
+
+            .showcase-view {
+                @apply flex flex-col
+                    gap-3
+                    p-3
+                    text-center;
+
+                .showcase-title {
+                    @apply text-[3rem];
+                }
+
+                .showcase-subtitle {
+                    @apply text-[0.9rem];
+                }
+
+                .showcase-button {
+                    @apply w-full
+                        px-12 py-2
+                        cursor-pointer
+                        rounded-full
+                        bg-black
+                        text-[0.9rem] text-white
+                        transition-colors
+                        duration-600
+                        ease-default;
+
+                    &:hover {
+                        @apply bg-transparent
+                            text-black;
+                    }
+                }
+
+                .is-disabled {
+                    @apply cursor-not-allowed;
+                }
+            }
+        }
+    }
+}
