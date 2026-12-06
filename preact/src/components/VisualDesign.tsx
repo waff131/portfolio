@@ -1,27 +1,44 @@
-import { useState } from 'preact/hooks'
+import { useRef, useState } from 'preact/hooks'
 import { designs, type Design } from '../showcase'
 import './VisualDesign.css'
 
 type Direction = 'next' | 'previous'
 
+const IMAGE_HEIGHT = 320
+const MIN_WIDTH = 320
+const MAX_WIDTH = 640
+
 type DesignItemProps = {
   design: Design
   direction: Direction
+  startWidth: number
+  onWidthChange: (width: number) => void
   onNext: () => void
   onPrevious: () => void
 }
 
-function DesignItem({ design, direction, onNext, onPrevious }: DesignItemProps) {
+function DesignItem({ design, direction, startWidth, onWidthChange, onNext, onPrevious }: DesignItemProps) {
   const [loaded, setLoaded] = useState(false)
+  const [width, setWidth] = useState(startWidth)
+
+  const handleLoad = (e: Event) => {
+    const img = e.currentTarget as HTMLImageElement
+    if (img.naturalWidth && img.naturalHeight) {
+      const next = Math.min(MAX_WIDTH, Math.max(MIN_WIDTH, (IMAGE_HEIGHT * img.naturalWidth) / img.naturalHeight))
+      setWidth(next)
+      onWidthChange(next)
+    }
+    setLoaded(true)
+  }
 
   return (
     <section className="design-view" data-direction={direction}>
-      <div className="design-image-wrapper" data-loaded={loaded}>
+      <div className="design-image-wrapper" data-loaded={loaded} style={{ width: `${width}px` }}>
         <img
           className="design-image"
           src={design.image}
           alt={design.title}
-          onLoad={() => setLoaded(true)}
+          onLoad={handleLoad}
           onError={() => setLoaded(true)}
         />
       </div>
@@ -64,6 +81,7 @@ function DesignItem({ design, direction, onNext, onPrevious }: DesignItemProps) 
 export function VisualDesign() {
   const [index, setIndex] = useState(0)
   const [direction, setDirection] = useState<Direction>('next')
+  const lastWidth = useRef(MAX_WIDTH)
   const design = designs[index]
 
   const goNext = () => {
@@ -76,5 +94,15 @@ export function VisualDesign() {
     setIndex((i) => (i - 1 + designs.length) % designs.length)
   }
 
-  return <DesignItem key={design.id} design={design} direction={direction} onNext={goNext} onPrevious={goPrevious} />
+  return (
+    <DesignItem
+      key={design.id}
+      design={design}
+      direction={direction}
+      startWidth={lastWidth.current}
+      onWidthChange={(w) => (lastWidth.current = w)}
+      onNext={goNext}
+      onPrevious={goPrevious}
+    />
+  )
 }

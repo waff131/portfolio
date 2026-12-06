@@ -47,10 +47,12 @@
         @apply relative
             shrink-0
             h-80
-            w-160
             overflow-hidden
             rounded-2xl
-            bg-black/10;
+            bg-black/10
+            transition-[width]
+            duration-500
+            ease-default;
 
         &::after {
             @apply absolute
