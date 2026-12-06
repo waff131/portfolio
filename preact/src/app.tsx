@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'preact/hooks'
-import type { JSX } from 'preact'
 import { designs } from './showcase'
 import avatar from './assets/avatar.png'
 
@@ -45,6 +44,12 @@ export function App() {
       setImageRatio(Math.min(MAX_RATIO, Math.max(MIN_RATIO, img.naturalWidth / img.naturalHeight)))
     }
     setLoaded(true)
+  }
+
+  const setImageVars = (el: HTMLDivElement | null) => {
+    if (!el) return
+    el.style.setProperty('--image-width', `${IMAGE_HEIGHT * imageRatio}px`)
+    el.style.setProperty('--image-ratio', String(imageRatio))
   }
 
   return (
@@ -176,16 +181,7 @@ export function App() {
 
           {currentPage === 'visual-design' && (
             <section className="design-view" key={design.id} data-direction={direction}>
-              <div
-                className="design-image-wrapper"
-                data-loaded={loaded}
-                style={
-                  {
-                    '--image-width': `${IMAGE_HEIGHT * imageRatio}px`,
-                    '--image-ratio': String(imageRatio),
-                  } as JSX.CSSProperties
-                }
-              >
+              <div className="design-image-wrapper" data-loaded={loaded} ref={setImageVars}>
                 <img
                   className="design-image"
                   src={design.image}
