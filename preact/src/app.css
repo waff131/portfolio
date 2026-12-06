@@ -66,6 +66,10 @@
         bg-black
         font-default font-medium;
 
+    @media (max-width: 1023px) {
+        @apply h-dvh;
+    }
+
     .screen {
         @apply isolate
             absolute
@@ -116,6 +120,11 @@
                     }
                 }
             }
+
+            @media (max-width: 1023px) {
+                @apply gap-4
+                    p-4;
+            }
         }
 
         .card {
@@ -155,6 +164,17 @@
                             @apply text-[1rem]
                                 text-[hsl(0_0%_25%)];
                         }
+
+                        @media (max-width: 1023px) {
+                            @apply items-center;
+                        }
+                    }
+
+                    @media (max-width: 1023px) {
+                        @apply flex-col
+                            gap-3
+                            p-0
+                            text-center;
                     }
                 }
 
@@ -167,6 +187,16 @@
                     .intro-title {
                         @apply text-[2.25rem]
                             leading-normal;
+
+                        @media (max-width: 1023px) {
+                            @apply text-[1.5rem];
+                        }
+                    }
+
+                    .intro-subtitle {
+                        @media (max-width: 1023px) {
+                            @apply text-[0.85rem];
+                        }
                     }
 
                     .intro-button {
@@ -184,6 +214,16 @@
                                 text-black;
                         }
                     }
+
+                    @media (max-width: 1023px) {
+                        @apply gap-4
+                            p-0;
+                    }
+                }
+
+                @media (max-width: 1023px) {
+                    @apply flex-col
+                        gap-4;
                 }
             }
 
@@ -193,6 +233,11 @@
 
                 .contact-content {
                     @apply flex gap-16;
+
+                    @media (max-width: 1023px) {
+                        @apply flex-col
+                            gap-4;
+                    }
                 }
 
                 .contact-intro {
@@ -201,6 +246,10 @@
 
                 .contact-title {
                     @apply text-[2.25rem];
+
+                    @media (max-width: 1023px) {
+                        @apply text-[1.75rem];
+                    }
                 }
 
                 .contact-form {
@@ -209,6 +258,10 @@
 
                 .form-fields {
                     @apply flex gap-2;
+
+                    @media (max-width: 1023px) {
+                        @apply flex-col;
+                    }
                 }
 
                 .form-input,
@@ -262,6 +315,11 @@
                         @apply cursor-pointer;
                     }
                 }
+
+                @media (max-width: 1023px) {
+                    @apply px-2
+                        pt-2;
+                }
             }
 
             .showcase-view {
@@ -272,10 +330,18 @@
 
                 .showcase-title {
                     @apply text-[3rem];
+
+                    @media (max-width: 1023px) {
+                        @apply text-[2.5rem];
+                    }
                 }
 
                 .showcase-subtitle {
                     @apply text-[0.9rem];
+
+                    @media (max-width: 1023px) {
+                        @apply text-[0.85rem];
+                    }
                 }
 
                 .showcase-button {
@@ -298,6 +364,10 @@
                 .is-disabled {
                     @apply cursor-not-allowed;
                 }
+
+                @media (max-width: 1023px) {
+                    @apply p-0;
+                }
             }
 
             .design-view {
@@ -319,9 +389,11 @@
                         overflow-hidden
                         rounded-2xl
                         bg-black/10
-                        transition-[width]
+                        transition-[width,aspect-ratio]
                         duration-500
                         ease-default;
+
+                    width: var(--image-width);
 
                     &::after {
                         @apply absolute
@@ -350,6 +422,18 @@
                             transition-opacity
                             duration-500
                             ease-default;
+
+                        @media (max-width: 1023px) {
+                            @apply absolute
+                                inset-0;
+                        }
+                    }
+
+                    @media (max-width: 1023px) {
+                        @apply h-auto
+                            w-full;
+
+                        aspect-ratio: var(--image-ratio);
                     }
                 }
 
@@ -357,6 +441,11 @@
                     @apply flex flex-col
                         h-80
                         w-80;
+
+                    @media (max-width: 1023px) {
+                        @apply h-auto
+                            w-full;
+                    }
                 }
 
                 .design-title {
@@ -365,6 +454,10 @@
                         w-full
                         pt-4
                         text-center text-4xl;
+
+                    @media (max-width: 1023px) {
+                        @apply pt-0;
+                    }
                 }
 
                 .design-description {
@@ -374,6 +467,11 @@
                         pt-4
                         text-center
                         no-scrollbar;
+
+                    @media (max-width: 1023px) {
+                        @apply max-h-40
+                            pt-2;
+                    }
                 }
 
                 .design-footer {
@@ -383,6 +481,11 @@
                         h-9
                         w-full
                         gap-2;
+
+                    @media (max-width: 1023px) {
+                        @apply h-10
+                            mt-1;
+                    }
                 }
 
                 .design-review-button {
@@ -398,6 +501,10 @@
                     &:hover {
                         @apply text-black
                             bg-transparent;
+                    }
+
+                    @media (max-width: 1023px) {
+                        @apply text-[0.75rem];
                     }
                 }
 
@@ -415,6 +522,10 @@
                     @apply text-[0.6rem]
                         leading-none
                         text-yellow-400;
+
+                    @media (max-width: 1023px) {
+                        @apply text-[0.75rem];
+                    }
                 }
 
                 .design-controls {
@@ -424,6 +535,11 @@
                         gap-3
                         pr-3
                         text-[0.6rem];
+
+                    @media (max-width: 1023px) {
+                        @apply gap-4
+                            text-[0.8rem];
+                    }
                 }
 
                 .design-control {
@@ -436,7 +552,26 @@
                         @apply text-[0.9rem];
                     }
                 }
+
+                @media (max-width: 1023px) {
+                    @apply flex-col
+                        gap-3
+                        w-full;
+                }
             }
+
+            @media (max-width: 1023px) {
+                @apply my-auto
+                    w-full
+                    max-w-xl
+                    p-3;
+            }
+        }
+
+        @media (max-width: 1023px) {
+            @apply overflow-y-auto
+                overflow-x-hidden
+                px-3 pt-16 pb-3;
         }
     }
 }

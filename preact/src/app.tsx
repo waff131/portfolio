@@ -1,19 +1,29 @@
-import { useState } from 'preact/hooks'
+import { useEffect, useState } from 'preact/hooks'
+import type { JSX } from 'preact'
 import { designs } from './showcase'
 import avatar from './assets/avatar.png'
 
 type Direction = 'next' | 'previous'
 
 const IMAGE_HEIGHT = 320
-const MIN_WIDTH = 320
-const MAX_WIDTH = 640
+const MIN_RATIO = 1
+const MAX_RATIO = 2
+const MOBILE_QUERY = '(max-width: 1023px)'
 
 export function App() {
   const [currentPage, setCurrentPage] = useState('home')
   const [designIndex, setDesignIndex] = useState(0)
   const [direction, setDirection] = useState<Direction>('next')
   const [loaded, setLoaded] = useState(false)
-  const [imageWidth, setImageWidth] = useState(MAX_WIDTH)
+  const [imageRatio, setImageRatio] = useState(MAX_RATIO)
+  const [isMobile, setIsMobile] = useState(() => window.matchMedia(MOBILE_QUERY).matches)
+
+  useEffect(() => {
+    const media = window.matchMedia(MOBILE_QUERY)
+    const onChange = (e: MediaQueryListEvent) => setIsMobile(e.matches)
+    media.addEventListener('change', onChange)
+    return () => media.removeEventListener('change', onChange)
+  }, [])
 
   const design = designs[designIndex]
 
@@ -32,7 +42,7 @@ export function App() {
   const handleImageLoad = (e: Event) => {
     const img = e.currentTarget as HTMLImageElement
     if (img.naturalWidth && img.naturalHeight) {
-      setImageWidth(Math.min(MAX_WIDTH, Math.max(MIN_WIDTH, (IMAGE_HEIGHT * img.naturalWidth) / img.naturalHeight)))
+      setImageRatio(Math.min(MAX_RATIO, Math.max(MIN_RATIO, img.naturalWidth / img.naturalHeight)))
     }
     setLoaded(true)
   }
@@ -70,7 +80,7 @@ export function App() {
           </button>
         </nav>
 
-        <div className="card" key={currentPage}>
+        <div className="card" key={`${currentPage}-${isMobile}`}>
           {currentPage === 'home' && (
             <section className="home-view">
               <div className="profile">
@@ -166,7 +176,16 @@ export function App() {
 
           {currentPage === 'visual-design' && (
             <section className="design-view" key={design.id} data-direction={direction}>
-              <div className="design-image-wrapper" data-loaded={loaded} style={{ width: `${imageWidth}px` }}>
+              <div
+                className="design-image-wrapper"
+                data-loaded={loaded}
+                style={
+                  {
+                    '--image-width': `${IMAGE_HEIGHT * imageRatio}px`,
+                    '--image-ratio': String(imageRatio),
+                  } as JSX.CSSProperties
+                }
+              >
                 <img
                   className="design-image"
                   src={design.image}
