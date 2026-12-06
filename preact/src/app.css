@@ -21,6 +21,14 @@
     --color-card: hsl(0 0% 100% / 80%);
 }
 
+@utility no-scrollbar {
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
 .app {
     @apply h-screen
         w-screen

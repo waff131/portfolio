@@ -1,0 +1,168 @@
+@reference "../app.css";
+
+@keyframes design-slide-next {
+    from {
+        opacity: 0;
+        transform: translateX(2rem);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes design-slide-previous {
+    from {
+        opacity: 0;
+        transform: translateX(-2rem);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes design-shimmer {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(100%);
+    }
+}
+
+.design-view {
+    @apply flex
+        gap-4;
+
+    &[data-direction="next"] {
+        animation: design-slide-next 500ms cubic-bezier(0.075, 0.82, 0.165, 1) both;
+    }
+
+    &[data-direction="previous"] {
+        animation: design-slide-previous 500ms cubic-bezier(0.075, 0.82, 0.165, 1) both;
+    }
+
+    .design-image-wrapper {
+        @apply relative
+            shrink-0
+            h-80
+            w-160
+            overflow-hidden
+            rounded-2xl
+            bg-black/10;
+
+        &::after {
+            @apply absolute
+                inset-0;
+
+            content: "";
+            background: linear-gradient(90deg, transparent, hsl(0 0% 100% / 40%), transparent);
+            animation: design-shimmer 1.2s linear infinite;
+        }
+
+        &[data-loaded="true"] {
+            &::after {
+                @apply hidden;
+            }
+
+            .design-image {
+                @apply opacity-100;
+            }
+        }
+
+        .design-image {
+            @apply h-full
+                w-full
+                object-cover
+                opacity-0
+                transition-opacity
+                duration-500
+                ease-default;
+        }
+    }
+
+    .design-details {
+        @apply flex flex-col
+            h-80
+            w-80;
+    }
+
+    .design-title {
+        @apply flex justify-center
+            shrink-0
+            w-full
+            pt-4
+            text-center text-4xl;
+    }
+
+    .design-description {
+        @apply min-h-0
+            flex-1
+            overflow-y-auto
+            pt-4
+            text-center
+            no-scrollbar;
+    }
+
+    .design-footer {
+        @apply relative
+            flex items-center
+            shrink-0
+            h-9
+            w-full
+            gap-2;
+    }
+
+    .design-review-button {
+        @apply px-4 py-1
+            cursor-not-allowed
+            rounded-2xl
+            bg-black
+            font-default text-[0.6rem] text-white
+            transition-colors
+            duration-300
+            ease-default;
+
+        &:hover {
+            @apply text-black
+                bg-transparent;
+        }
+    }
+
+    .design-rating {
+        @apply flex items-center
+            gap-1;
+    }
+
+    .design-rating-icon {
+        @apply shrink-0
+            text-yellow-400;
+    }
+
+    .design-rating-value {
+        @apply text-[0.6rem]
+            leading-none
+            text-yellow-400;
+    }
+
+    .design-controls {
+        @apply absolute
+            right-0
+            flex
+            gap-3
+            pr-3
+            text-[0.6rem];
+    }
+
+    .design-control {
+        @apply cursor-pointer
+            ease-default
+            duration-300
+            transition-all;
+
+        &:hover {
+            @apply text-[0.9rem];
+        }
+    }
+}
